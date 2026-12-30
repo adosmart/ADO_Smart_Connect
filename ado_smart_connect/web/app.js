@@ -262,7 +262,7 @@ try {themeMode=localStorage.getItem('ado-theme') || 'system';} catch {}
 if(!['system','light','dark'].includes(themeMode))themeMode='system';
 const mediaTheme=matchMedia('(prefers-color-scheme: dark)');
 function applyTheme() {
-  const effective=themeMode==='system'?(mediaTheme.matches?'dark':'light'):themeMode;
+  const effective=themeMode==='system'?((readHa()?.themes?.darkMode ?? mediaTheme.matches)?'dark':'light'):themeMode;
   if(document.documentElement.dataset.theme!==effective)document.documentElement.dataset.theme=effective;
   document.documentElement.dataset.themeMode=themeMode;
   $('theme').value=themeMode;
@@ -280,6 +280,7 @@ function syncLanguage() {
 }
 setInterval(()=>{
   if(document.hidden)return;
+  if(themeMode==="system") applyTheme();
   if(!saving && languageMode==='auto')syncLanguage();
 },1000);
 applyTheme();
